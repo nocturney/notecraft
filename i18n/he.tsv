@@ -1883,30 +1883,30 @@
 @id	ui.picture_not_inserted	התמונה לא נוספה.
 @id	ui.picture_source_desktop_required	כאן, צלמו או שמרו את התמונה באפליקציות של המכשיר, ואז השתמשו ב"תמונות > מקובץ".
 @id	ui.translate	תרגם
-@id	ui.translate_tip	תרגם את המילים שנבחרו, או את הדף כולו, לשפה אחרת. דבר אינו נשלח עד שתבחרו שירות תרגום ותלחצו על "תרגם".
-@id	ui.translate_selection	תרגם את הבחירה
+@id	ui.translate_tip	תרגמו את הטקסט שנבחר או את הדף כולו לשפה אחרת. דבר לא יישלח עד שתבחרו שירות תרגום ותלחצו על "תרגם".
+@id	ui.translate_selection	תרגם את הטקסט שנבחר
 @id	ui.translate_page	תרגם דף
-@id	ui.translate_title_selection	תרגם את המילים שנבחרו
-@id	ui.translate_title_paragraph	תרגם פסקה זו
-@id	ui.translate_title_page	תרגם דף זה
-@id	ui.translate_into	אל
+@id	ui.translate_title_selection	תרגום הטקסט שנבחר
+@id	ui.translate_title_paragraph	תרגום פסקה זו
+@id	ui.translate_title_page	תרגום דף זה
+@id	ui.translate_into	שפת יעד
 @id	ui.translate_service	שירות תרגום
 @id	ui.translate_service_hint	לדוגמה: https://translate.example.org
-@id	ui.translate_key	מפתח, אם השירות מבקש
+@id	ui.translate_key	מפתח API (אם השירות דורש אותו)
 @id	ui.translate_no_service	ל-NoteCraft אין שירות תרגום משלו. הקלידו כתובת של שירות שפועל כמו LibreTranslate: שירות ציבורי, או שירות שאתם מפעילים בעצמכם.
-@id	ui.translate_service_bad	זו אינה כתובת שאפשר לשלוח אליה מילים. השתמשו ב-https://, או ב-http:// עבור שירות במחשב זה.
-@id	ui.translate_will_send	לחיצה על "תרגם" שולחת את המילים האלה אל {host}, ולשום מקום אחר. דבר אינו משתנה עד שתבחרו מה לעשות עם התרגום.
+@id	ui.translate_service_bad	לא ניתן לשלוח טקסט לכתובת זו. השתמשו בכתובת HTTPS, או בכתובת HTTP לשירות שפועל במחשב זה.
+@id	ui.translate_will_send	לחיצה על כפתור התרגום תשלח את הטקסט הזה אל {host} בלבד. דבר לא ישתנה עד שתבחרו מה לעשות עם התרגום.
 @id	ui.translate_send	שלח אל {host} ותרגם
 @id	ui.translate_busy	מתרגם...
 @id	ui.translate_preview	תרגום
-@id	ui.translate_replace	החלף את הבחירה
-@id	ui.translate_insert_below	הוסף למטה
+@id	ui.translate_replace	החלף את הטקסט שנבחר
+@id	ui.translate_insert_below	הוסף מתחת לטקסט
 @id	ui.translate_copy	העתק
 @id	ui.translate_make_page	צור דף מתורגם
 @id	ui.translate_page_note	עותק של הדף נוצר במקטע זה, בשפה שנבחרה. דף זה נשאר כפי שהוא.
 @id	ui.translate_nothing	אין כאן מילים לתרגום.
 @id	ui.translate_service_said	שירות התרגום השיב: {why}
-@id	ui.translate_service_odd_answer	שירות התרגום השיב במשהו שאינו תרגום.
+@id	ui.translate_service_odd_answer	שירות התרגום לא החזיר תרגום תקין.
 @id	ui.translate_service_unreached	לא ניתן היה להתחבר לשירות התרגום: {why}
 @id	ui.translate_desktop_required	תרגום זמין בגרסת שולחן העבודה של NoteCraft.
 @id	ui.translate_page_made	נוצר "{title}", עותק מתורגם של הדף.
