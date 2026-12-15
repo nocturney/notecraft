@@ -237,11 +237,15 @@ impl NoteCraftApp {
                     }
                     Some(address) => {
                         let host = translate::host(address);
-                        ui.label(
-                            egui::RichText::new(crate::i18n::format_message_id("ui.translate_will_send", &[("host", host)]))
-                                .size(11.5)
-                                .color(t.muted),
-                        );
+                        let message = crate::i18n::format_message_id("ui.translate_will_send", &[("host", host)]);
+                        if crate::bidi::paints(&message, None) {
+                            ui.scope(|ui| {
+                                ui.style_mut().text_styles.insert(egui::TextStyle::Small, egui::FontId::proportional(11.5));
+                                crate::bidi::ui_label(ui, &message, egui::TextStyle::Small, Some(t.muted));
+                            });
+                        } else {
+                            ui.label(egui::RichText::new(message).size(11.5).color(t.muted));
+                        }
                     }
                 }
                 if let Some(problem) = &dialog.problem {
@@ -271,7 +275,23 @@ impl NoteCraftApp {
                             Some(address) => crate::i18n::format_message_id("ui.translate_send", &[("host", translate::host(address))]),
                             None => crate::tl_id!("ui.translate").to_string(),
                         };
-                        if modal_button_enabled(ui, &t, &label, true, service.is_some()).clicked() {
+                        let response = if service.is_some() && crate::bidi::paints(&label, None) {
+                            // Keep the logical destination in the accessible name and draw
+                            // the mixed-script label through the existing bidi painter.
+                            ui.scope(|ui| {
+                                ui.style_mut().text_styles.insert(egui::TextStyle::Button, egui::FontId::proportional(14.0));
+                                let width = (label.chars().count() as f32 * 8.0 + 32.0).max(92.0);
+                                let atom = crate::bidi::ui_label_atom(ui, label.clone(), egui::TextStyle::Button, Some(t.band_text));
+                                let response =
+                                    ui.add(egui::Button::new(atom).min_size(vec2(width, 32.0)).fill(t.band).stroke(egui::Stroke::new(1.0, t.accent)));
+                                response.widget_info(|| egui::WidgetInfo::labeled(egui::WidgetType::Button, response.enabled(), &label));
+                                response
+                            })
+                            .inner
+                        } else {
+                            modal_button_enabled(ui, &t, &label, true, service.is_some())
+                        };
+                        if response.clicked() {
                             choice = Some(Choice::Send);
                         }
                     } else {
@@ -477,6 +497,65 @@ mod tests {
         let mut app = NoteCraftApp::new(session);
         app.open_path(&page.to_string_lossy());
         (tmp, app, page)
+    }
+
+    // Check the actual consent and send-button glyphs, not just the logical
+    // translated strings. The service input itself is not part of this test.
+    #[test]
+    fn hebrew_translation_destination_reads_left_to_right() {
+        fn hosts(shape: &egui::Shape, host: &str, found: &mut Vec<String>) {
+            match shape {
+                egui::Shape::Text(t) if t.galley.text().contains(host) => {
+                    for row in &t.galley.rows {
+                        let mut glyphs: Vec<_> = row.glyphs.iter().filter(|g| !g.uv_rect.is_nothing()).collect();
+                        glyphs.sort_by(|a, b| a.pos.x.total_cmp(&b.pos.x));
+                        found.push(glyphs.iter().map(|g| g.chr).collect());
+                    }
+                }
+                egui::Shape::Vec(shapes) => {
+                    for shape in shapes {
+                        hosts(shape, host, found);
+                    }
+                }
+                _ => {}
+            }
+        }
+        for (language, scheme, host) in [
+            ("he", "http", "127.0.0.1:49744"),
+            ("he", "http", "[::1]:49744"),
+            ("he", "https", "translate.example.test:8443"),
+            ("en", "http", "127.0.0.1:49744"),
+            ("en", "http", "[::1]:49744"),
+            ("en", "https", "translate.example.test:8443"),
+        ] {
+            let (_tmp, mut app, _) = fixture(false);
+            app.set_ui_language(language.into());
+            app.open_translate(true);
+            let Some(super::super::Dialog::Translate(mut dialog)) = app.dialog.take() else { panic!("translation dialog") };
+            dialog.set_for_test(&format!("{scheme}://{host}"), "he");
+            let ctx = egui::Context::default();
+            let input =
+                || egui::RawInput { screen_rect: Some(egui::Rect::from_min_size(egui::Pos2::ZERO, vec2(1440.0, 900.0))), ..Default::default() };
+            for _ in 0..6 {
+                let mut frame = ctx.run_ui(input(), |ui| {
+                    crate::fonts::install_once(ui.ctx());
+                    app.translate_dialog(ui.ctx(), &mut dialog);
+                });
+                frame.textures_delta.clear();
+            }
+            let mut out = ctx.run_ui(input(), |ui| {
+                app.translate_dialog(ui.ctx(), &mut dialog);
+            });
+            out.textures_delta.clear();
+            let mut found = Vec::new();
+            for shape in &out.shapes {
+                hosts(&shape.shape, host, &mut found);
+            }
+            // The editable input contains the full URL; exclude it to test only
+            // the two user-facing messages that name the destination.
+            found.retain(|s| !s.contains("http://") && !s.contains("https://"));
+            assert_eq!(found.iter().filter(|s| s.contains(host)).count(), 2, "{language}: consent and action must show {host}: {found:?}");
+        }
     }
 
     #[test]
