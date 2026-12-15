@@ -11865,6 +11865,7 @@ impl NoteCraftApp {
     fn insert_table(&mut self, rows: usize, columns: usize) {
         let Some(ed) = self.editor.as_mut() else { return };
         let at = ed.caret.as_ref().map(|c| c.block + 1).unwrap_or(ed.blocks.len()).min(ed.blocks.len());
+        Self::remember_step(ed);
         let before = ed.blocks.len();
         pageedit::insert_table(&mut ed.blocks, at, rows, columns);
         let marks = ed.blocks_inserted(at, ed.blocks.len().saturating_sub(before));
@@ -11880,6 +11881,7 @@ impl NoteCraftApp {
             inline: None,
         });
         Self::mark_dirty_from_blocks(ed);
+        Self::remember_edit(ed);
         self.save_block_marks(marks);
     }
 
@@ -11888,12 +11890,8 @@ impl NoteCraftApp {
     fn new_gridcraft(&mut self) {
         let Some(exe) = self.gridcraft.clone() else {
             // Without GridCraft, a table on the page in its place (issue #916).
-            if let Some(ed) = self.editor.as_mut().filter(|ed| ed.writable && !ed.locked) {
-                Self::remember_step(ed);
+            if self.editor.as_ref().is_some_and(|ed| ed.writable && !ed.locked) {
                 self.insert_table(3, 3);
-                if let Some(ed) = self.editor.as_mut() {
-                    Self::remember_edit(ed);
-                }
                 self.say(crate::tl_id!("ui.gridcraft_is_not_installed_a_table_was_added_instead"));
             } else {
                 self.say(crate::tl_id!("ui.gridcraft_is_not_installed"));

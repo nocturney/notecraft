@@ -23,13 +23,13 @@
 @id	ui.a_new_notebook_is_a_folder_in_folder_with_one_sectio_7208ff46e4	מחברת חדשה היא תיקייה בתוך {folder}, ובה מקטע אחד ודף אחד.
 @id	ui.a_new_page_in_this_section	דף חדש במקטע זה
 @id	ui.a_new_section_in_the_chosen_notebook	מקטע חדש במחברת שנבחרה
-@id	ui.a_new_spreadsheet_beside_the_page_opened_in_gridcraft	גיליון אלקטרוני חדש ליד הדף, נפתח ב-GridCraft
+@id	ui.a_new_spreadsheet_beside_the_page_opened_in_gridcraft	יצירת גיליון עבודה חדש לצד הדף ופתיחתו ב-GridCraft
 @id	ui.a_numbered_list	רשימה ממוספרת
 @id	ui.a_page_here	דף כאן
 @id	ui.a_row_above_the_caret_s	הוספת שורה מעל לשורה שבה נמצא סמן הכתיבה
 @id	ui.a_row_below_the_caret_s	הוספת שורה מתחת לשורה שבה נמצא סמן הכתיבה
 @id	ui.a_table_keeps_its_heading_row_and_at_least_one_column	בטבלה חייבות להישאר שורת הכותרת ועמודה אחת לפחות
-@id	ui.a_table_pick_its_size	טבלה: בחר את גודלה
+@id	ui.a_table_pick_its_size	טבלה: בחרו את מספר העמודות והשורות
 @id	ui.a_tag_goes_on_a_line_of_text	תגית מופיעה על שורה של טקסט
 @id	ui.a_to_do_box_on_this_line_ctrl_1	תיבת מטלה בשורה זו (Ctrl+1)
 @id	ui.a_tour_of_notecraft_shown_on_its_own_pages_it_is_add_96221451f0	סיור ב-NoteCraft, המוצג בדפים עצמאיים. הוא נוסף לתיקיית מחברות ריקה בהפעלה הראשונה; פעולה זו תוסיף אותו שוב או תפתח אותו אם הוא עדיין כאן.
@@ -296,10 +296,10 @@
 @id	ui.clear_formatting_2	ניקוי עיצוב
 @id	ui.clear_telemetry	ניקוי טלמטריה
 @id	ui.click_a_stroke_to_pick_it_up_then_move_stretch_or_delete_it	לחץ על קו כדי לבחור אותו, ואז הזז, מתח או מחק אותו
-@id	ui.click_in_a_table_first	לחץ בתוך טבלה תחילה
+@id	ui.click_in_a_table_first	יש ללחוץ תחילה בתוך טבלה
 @id	ui.click_in_the_page_first	לחץ בתוך הדף תחילה
 @id	ui.click_in_the_page_first_then_use_the_ribbon	לחצו תחילה בתוך הדף, ואז השתמשו ברצועה
-@id	ui.click_in_the_table_first	לחץ בתוך הטבלה תחילה
+@id	ui.click_in_the_table_first	יש ללחוץ תחילה בתוך הטבלה
 @id	ui.clipboard	לוח ההעתקה
 @id	ui.close	סגירה
 @id	ui.close_notebook	סגירת מחברת
@@ -319,7 +319,7 @@
 @id	ui.colour_removed	צבע הוסר
 @id	ui.colour_set_to_colour	הצבע הוגדר ל-{colour}
 @id	ui.colours	צבעים
-@id	ui.columns_x_rows_table	טבלת {columns} x {rows}
+@id	ui.columns_x_rows_table	טבלה (עמודות: {columns}, שורות: {rows})
 @id	ui.commonmark_gfm	CommonMark + GFM
 @id	ui.contact	יצירת קשר
 @id	ui.convert	המרה
@@ -622,8 +622,8 @@
 @id	ui.green_2	ירוק
 @id	ui.grey	אפור
 @id	ui.gridcraft_is_not_installed	GridCraft אינו מותקן
-@id	ui.gridcraft_is_not_installed_adds_a_table	GridCraft אינו מותקן: מוסיף טבלה לדף במקום זאת
-@id	ui.gridcraft_is_not_installed_a_table_was_added_instead	GridCraft אינו מותקן, ולכן נוספה טבלה במקום זאת. טבלה > המרה ל-GridCraft תעביר אותה לאחר התקנת GridCraft.
+@id	ui.gridcraft_is_not_installed_adds_a_table	GridCraft אינו מותקן. במקום גיליון עבודה תתווסף טבלה לדף
+@id	ui.gridcraft_is_not_installed_a_table_was_added_instead	GridCraft אינו מותקן. נוספה טבלה. לאחר ההתקנה: טבלה > המרה ל-GridCraft.
 @id	ui.help	עזרה
 @id	ui.hide	הסתר
 @id	ui.hide_everything_but_the_page	הסתרת הכל למעט הדף
@@ -797,7 +797,7 @@
 @id	ui.no_colour	ללא צבע
 @id	ui.no_generated_preview_icon_is_available	אין תמונת תצוגה מקדימה שנוצרה זמינה.
 @id	ui.no_lines_behind_the_page	אין קווים מאחורי הדף
-@id	ui.no_name_beside_this_page_hand_the_table_over_first	אין {name} לצד דף זה: יש להעביר את הטבלה תחילה
+@id	ui.no_name_beside_this_page_hand_the_table_over_first	הקובץ {name} אינו נמצא לצד הדף. יש להעביר תחילה את הטבלה ל-GridCraft
 @id	ui.no_notebooks_yet_use_new_notebook	טרם נוצרו מחברות. השתמש ב-"מחברת חדשה".
 @id	ui.no_pages_in_this_section_yet	טרם נוצרו דפים במקטע זה.
 @id	ui.no_pages_match	לא נמצאו דפים תואמים.
@@ -932,12 +932,12 @@
 @id	ui.put_a_sheet_to_draw_on_into_the_page	הוסף דף ציור לדף
 @id	ui.put_another_tool_on_the_rack	הוסף כלי נוסף למדף
 @id	ui.put_the_pointer_back_to_the_words_and_the_caret	החזר את המצביע למצב כתיבה, כדי למקם את סמן הכתיבה בטקסט
-@id	ui.put_what_the_spreadsheet_holds_back_into_this_table	החזר את תוכן גיליון העבודה לטבלה זו
+@id	ui.put_what_the_spreadsheet_holds_back_into_this_table	החזרת תוכן גיליון העבודה לטבלה זו
 @id	ui.question	שאלה
 @id	ui.quote_2	ציטוט
 @id	ui.quote_this_paragraph	ציטט את הפסקה הזו
 @id	ui.read_back_from_it_2	קרא בחזרה \n ממנו
-@id	ui.read_back_rows_rows_and_columns_columns	קרא בחזרה {rows} שורות ו-{columns} עמודות
+@id	ui.read_back_rows_rows_and_columns_columns	התוכן הוחזר לטבלה (שורות: {rows}, עמודות: {columns})
 @id	ui.read_only	לקריאה בלבד
 @id	ui.ready_2	מוכן
 @id	ui.recently_opened	נפתחו לאחרונה
@@ -1030,7 +1030,7 @@
 @id	ui.split	פצל
 @id	ui.spreadsheet	גיליון נתונים
 @id	ui.square	ריבוע
-@id	ui.squares	@plural:ריבוע|ריבועים
+@id	ui.squares	ריבועים
 @id	ui.standard	סטנדרטי
 @id	ui.standard_ruled	שורות בריווח רגיל
 @id	ui.star	כוכב
@@ -1041,9 +1041,9 @@
 @id	ui.styles_2	סגנונות
 @id	ui.svg_source	מקור SVG
 @id	ui.symbol	סמל
-@id	ui.symbols	@plural:סמל|סמלים
+@id	ui.symbols	סמלים
 @id	ui.table_3	טבלה
-@id	ui.tables	@plural:טבלה|טבלאות
+@id	ui.tables	טבלאות
 @id	ui.tabs_layout	פריסת לשוניות
 @id	ui.tag_tag	תגית {tag}
 @id	ui.tags	תגיות
@@ -1057,7 +1057,7 @@
 @id	ui.text_74	{} {}
 @id	ui.text_run_direction	כיוון מקטע טקסט
 @id	ui.thank_you_for_trying_notecraft	תודה שניסית את NoteCraft!
-@id	ui.that_file_has_nothing_in_it_to_put_back	לקובץ זה אין תוכן לשחזור
+@id	ui.that_file_has_nothing_in_it_to_put_back	אין בקובץ תוכן שניתן להחזיר לטבלה
 @id	ui.that_file_is_not_in_this_page_s_folder	הקובץ אינו נמצא בתיקייה של הדף הזה
 @id	ui.that_is_not_something_a_page_can_hold	זהו דבר שאינו יכול להיכלל בדף
 @id	ui.that_link_points_outside_the_notebooks_folder_so_it_3a37bd9b91	הקישור מפנה למיקום מחוץ לתיקיית המחברות, ולכן לא נפתח
@@ -1168,7 +1168,7 @@
 @id	ui.window	חלון
 @id	ui.write_anywhere_on_the_page	כתוב בכל מקום בדף
 @id	ui.write_the_drawing_again_with_no_pen_readings_in_it_f_09e93dbd9f	כתוב מחדש את הציור ללא קריאות עט, לשליחה
-@id	ui.write_the_table_out_and_open_it_in_gridcraft	הצג את הטבלה ופתח אותה ב-GridCraft
+@id	ui.write_the_table_out_and_open_it_in_gridcraft	ייצוא הטבלה לקובץ ופתיחתו ב-GridCraft
 @id	ui.xml_2	XML
 @id	ui.yaml	YAML
 @id	ui.yellow	צהוב
@@ -1213,7 +1213,7 @@
 @id	ui.table_align_right	יישור\nלימין
 @id	ui.table_align_right_tip	יישור הטקסט לימין התא
 @id	ui.table_shading	הצללה
-@id	ui.table_shading_tip	צבע מאחורי התאים שנבחרו
+@id	ui.table_shading_tip	צבע רקע לתאים שנבחרו
 @id	ui.list_the_tagged_notes_and_go_to_them	הצג את ההערות המתויגות ועבור אליהן
 @id	ui.tags_summary	סיכום תגיות
 @id	ui.close_the_tags_summary	סגור את סיכום התגיות
@@ -1422,10 +1422,10 @@
 @id	voice.target_changed_review_required	הדף או מיקום סמן הכתיבה השתנו. בדקו את המילים ובחרו "הוסף" כדי להשתמש במיקום הנוכחי.
 @id	voice.multiline_needs_line_end	כדי להוסיף כמה שורות, סמן הכתיבה צריך להיות בסוף פסקה. העבירו אותו לשם, או לחצו מתחת לדף כדי להוסיף את המילים בסופו.
 @id	ui.merge_cells	מזג\nתאים
-@id	ui.merge_cells_tip	הפוך את התאים שנבחרו לתא אחד. המילים שבהם נשמרות, לפי סדר הקריאה.
+@id	ui.merge_cells_tip	מיזוג התאים שנבחרו לתא אחד. הטקסט נשמר לפי סדר הקריאה.
 @id	ui.split_cells	פצל\nתאים
 @id	ui.split_cells_tip	פיצול התא הממוזג שבו נמצא סמן הכתיבה לתאים המקוריים. הטקסט יישאר בתא הראשון.
-@id	ui.pick_two_or_more_cells_to_merge	בחרו שני תאים או יותר למיזוג: גררו עליהם תחילה.
+@id	ui.pick_two_or_more_cells_to_merge	כדי למזג תאים, גררו את המצביע על פני שני תאים לפחות כדי לבחור אותם.
 @id	ui.these_cells_cannot_be_merged	לא ניתן למזג תאים אלה.
 @id	ui.the_cells_are_merged	התאים מוזגו.
 @id	ui.this_cell_is_not_merged	תא זה אינו תא ממוזג.

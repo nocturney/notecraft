@@ -3914,6 +3914,13 @@ fn insert_table_dialog_makes_a_table_of_the_typed_size() {
             _ => None,
         });
         assert_eq!(made, Some((12, 25)), "html={html}: 12 columns and 25 rows, heading included");
+        let inserted = h.state().editor_blocks().to_vec();
+        ask(&mut h, "ui.undo", json!({})).expect("undo table insertion");
+        settle(&mut h);
+        assert_eq!(tables(&h), before, "html={html}: undo removes the inserted table");
+        ask(&mut h, "ui.redo", json!({})).expect("redo table insertion");
+        settle(&mut h);
+        assert_eq!(h.state().editor_blocks(), inserted, "html={html}: redo restores the inserted table");
         h.state_mut().save();
         // Opened again from disk, the page still has the table at that size.
         let other = if html { s.md_page.clone() } else { s.html_page.clone() };
@@ -21273,6 +21280,14 @@ fn insert_table_grid_answers_the_keyboard_and_keeps_its_readout() {
     assert_eq!(rows.len(), 5, "four rows of table and the rule under the first: {body}");
     assert_eq!(rows[0].matches('|').count(), 4, "three columns: {body}");
     assert!(body.find("Before the table").unwrap_or(usize::MAX) < body.find('|').unwrap_or(0), "inserted after the caret's line: {body}");
+    ask(&mut h, "ui.undo", json!({})).expect("undo table insertion");
+    settle(&mut h);
+    let undone = h.state().body().unwrap_or_default();
+    assert!(undone.contains("Before the table"), "undo preserves the original writing: {undone}");
+    assert!(!undone.lines().any(|line| line.trim_start().starts_with('|')), "undo removes the inserted table: {undone}");
+    ask(&mut h, "ui.redo", json!({})).expect("redo table insertion");
+    settle(&mut h);
+    assert_eq!(h.state().body().unwrap_or_default(), body, "redo restores the exact table and writing");
 }
 
 /// Issue #374: the stamps are one compact stack, and at a narrow width every Insert command, the
